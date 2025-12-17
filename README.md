@@ -40,10 +40,7 @@ pip install -r requirements.txt
 4. **Configure environment variables**
 The `.env` file is already configured with MongoDB Atlas connection:
 ```
-MONGO_URI=mongodb+srv://tester:tester123@cluster0.c0rvhwu.mongodb.net/?appName=Cluster0
-FLASK_SECRET=citizen-portal-secret-key-2024
-ADMIN_PWD=admin123
-PORT=5000
+
 ```
 
 5. **Seed the database**

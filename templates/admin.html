@@ -1,0 +1,202 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Citizen Portal</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            background: #f8fafc;
+            overflow-y: auto;
+            /* Allow scrolling */
+        }
+
+        .admin-container {
+            padding: 24px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .admin-header {
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+        }
+
+        .admin-header h1 {
+            margin: 0;
+            font-size: 2rem;
+        }
+
+        #login-box {
+            max-width: 400px;
+            margin: 100px auto;
+            padding: 32px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        #login-form label {
+            display: block;
+            margin: 12px 0 4px;
+            font-weight: 600;
+        }
+
+        #login-form input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        #login-form button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 16px;
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        #login-form button:hover {
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+        }
+
+        .chart-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 24px;
+            margin: 24px 0;
+        }
+
+        .chart-card {
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .chart-card h3 {
+            margin: 0 0 16px;
+            color: #1e40af;
+        }
+
+        #logoutBtn {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            float: right;
+        }
+
+        #exportCsv {
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 16px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            margin-top: 16px;
+        }
+
+        th,
+        td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            background: #f1f5f9;
+            font-weight: 600;
+            color: #1e40af;
+        }
+
+        .premium-item {
+            background: #fef3c7;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 8px;
+            border-left: 4px solid #f59e0b;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="login-box">
+        <h2 style="text-align:center; color:#1e40af; margin-bottom:24px;">Admin Login</h2>
+        <form id="login-form">
+            <label>Username</label>
+            <input name="username" required />
+            <label>Password</label>
+            <input name="password" type="password" required />
+            <button type="submit">Login</button>
+        </form>
+    </div>
+    <div id="dashboard" style="display:none;">
+        <div class="admin-container">
+            <div class="admin-header">
+                <h1>📊 Admin Dashboard</h1>
+                <button id="logoutBtn">Logout</button>
+            </div>
+            <h2 style="color:#1e40af; margin:24px 0 16px;">Analytics & Insights</h2>
+            <div class="chart-grid">
+                <div class="chart-card">
+                    <h3>Age Distribution</h3><canvas id="ageChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>Job Categories</h3><canvas id="jobChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>Popular Services</h3><canvas id="serviceChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>Top Questions</h3><canvas id="questionChart"></canvas>
+                </div>
+            </div>
+            <h3 style="color:#1e40af; margin:24px 0 12px;">💎 Premium Help Suggestions</h3>
+            <div id="premiumList"></div>
+            <h3 style="color:#1e40af; margin:24px 0 12px;">📋 Recent Engagements</h3>
+            <button id="exportCsv">📥 Export CSV</button>
+            <table id="engTable">
+                <thead>
+                    <tr>
+                        <th>Age</th>
+                        <th>Job</th>
+                        <th>Desires</th>
+                        <th>Question</th>
+                        <th>Service</th>
+                        <th>Timestamp</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+    <script src="/static/admin.js"></script>
+</body>
+
+</html>

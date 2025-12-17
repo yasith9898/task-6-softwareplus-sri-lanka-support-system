@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Citizen Services Portal - Sri Lanka</title>
+    <meta name="description" content="Access all government services in one place - Ministry services, applications, and information">
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1 class="portal-title">🏛️ Citizen Portal</h1>
+                <p class="portal-subtitle">Government Services</p>
+            </div>
+            <h2 class="section-title">Ministries</h2>
+            <ul id="service-list" class="service-list"></ul>
+            <div class="lang-switch">
+                <button onclick="setLang('en')" class="lang-btn active" data-lang="en">English</button>
+                <button onclick="setLang('si')" class="lang-btn" data-lang="si">සිංහල</button>
+                <button onclick="setLang('ta')" class="lang-btn" data-lang="ta">தமிழ்</button>
+            </div>
+        </aside>
+        <section class="middle">
+            <h2 id="sub-title" class="content-title">Select a Ministry</h2>
+            <ul id="sub-list" class="sub-list"></ul>
+        </section>
+        <main class="content">
+            <h2 id="q-title" class="content-title">Select a Service</h2>
+            <ul id="question-list" class="question-list"></ul>
+            <div id="answer-box" class="answer-box"></div>
+        </main>
+    </div>
+    <script src="/static/script.js"></script>
+</body>
+</html>
